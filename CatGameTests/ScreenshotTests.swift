@@ -57,58 +57,24 @@ struct ScreenshotTests {
         try capture(g, "title") { TitleView(game: g, size: Self.size) }
     }
 
+    // 截圖會放在 README，刻意不拍到小紫、特寫、圖鑑與結局，留給玩家自己發現
+
     @Test func study() throws {
-        let g = newGame(.dusk, 192, 80, .up)
-        g.save.order = [3, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11]
+        let g = newGame(.dusk, 150, 130, .up)
         (g.house.curtainStage, g.house.curtainWidth) = (1, 8)
         g.look()
         g.refreshProgress()
-        say(g, "「書房裡想看夜景，得先把窗簾拉開。」")
         try capture(g, "study") { HUDView(game: g, size: Self.size) }
     }
 
     @Test func living() throws {
         let g = newGame(.night, 690, 226, .left)
-        g.save.cat = 12
-        g.save.seen = Array(Catalog.items.map(\.thing).prefix(61))
-        g.house.tvChannel = 1; g.house.floorLampOn = true; g.house.vinylPlaying = true; g.house.outfit = 3; g.house.hatOn = true
+        g.house.floorLampOn = true
         g.lights[.living] = 0
         g.lightLevel = g.lights
-        g.pet.following = true
-        (g.pet.x, g.pet.y, g.pet.facing) = (714, 230, .left)
         g.look()
         g.refreshProgress()
-        say(g, "唱針落下，音樂從客廳慢慢飄到走廊。")
+        say(g, "到家了。小紫不在架子上，一定又躲起來了。找不到就按 Q 叫牠一聲。")
         try capture(g, "living") { HUDView(game: g, size: Self.size) }
-    }
-
-    @Test func desk() throws {
-        let g = newGame(.night, 107, 106, .up)
-        g.sitAtDesk()
-        g.house.typedCount = 640
-        g.time = 12
-        g.updateCloseUpBar()
-        g.ui.messageVisible = false
-        try capture(g, "desk") { HUDView(game: g, size: Self.size) }
-    }
-
-    @Test func book() throws {
-        let g = newGame(.day, 340, 408, .up)
-        g.save.cat = 7
-        g.save.t = 512
-        g.save.seen = Catalog.items.map(\.thing).filter { ![.cooker, .snack, .trash, .tank, .robe].contains($0) }
-        g.openBook(true)
-        try capture(g, "book") { HUDView(game: g, size: Self.size); BookView(game: g) }
-    }
-
-    @Test func ending() throws {
-        for (name, t) in [("ending-walk", 16.4), ("ending-stars", 35.4)] {
-            let g = newGame(.dusk, 640, 458, .down)
-            g.save.calls = 23
-            g.beginEnding()
-            for _ in 0..<Int(t / 0.05) { g.time += 0.05; g.step(0.05) }
-            g.ui.fadeOpacity = 0
-            try capture(g, name) { EndingView(game: g, size: Self.size) }
-        }
     }
 }

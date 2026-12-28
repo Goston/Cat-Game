@@ -2,21 +2,18 @@
 
 紫色小貓公仔小紫又不見了。牠最會躲，整個家都是牠的地盤。
 
-這是一款點陣風格的居家躲貓貓小遊戲，用 Swift 寫成的 macOS 原生 App。在八個房間裡走動、翻箱倒櫃，把小紫找出來；找齊以後牠會跟著你走，看完整本圖鑑就能打開大門，一起出門看結局。
+這是一款點陣風格的居家躲貓貓小遊戲，用 Swift 寫成的 macOS 原生 App。在八個房間裡走動、翻箱倒櫃，把小紫找出來。
 
 ![標題畫面](docs/screenshots/title.png)
 
 | | |
 |---|---|
-| ![黃昏的書房，小紫躲在窗簾後面](docs/screenshots/study.png) | ![夜晚的客廳，小紫跟在身邊](docs/screenshots/living.png) |
-| ![坐在書桌前寫程式](docs/screenshots/desk.png) | ![居家圖鑑](docs/screenshots/book.png) |
-| ![結局：黃昏散步](docs/screenshots/ending-walk.png) | ![結局：山坡上看星星](docs/screenshots/ending-stars.png) |
+| ![黃昏的書房](docs/screenshots/study.png) | ![夜晚的客廳](docs/screenshots/living.png) |
 
 ## 特色
 
 - 8 個房間、12 個躲藏點、99 件可以互動的物品，每一件都收在圖鑑裡
 - 白天、黃昏、夜晚三個時段，窗光與影子的角度、長度跟著改變
-- 可以彈電子琴、用望遠鏡找東西、換衣服、泡澡、坐下來寫程式
 - 音樂與音效全部即時合成，沒有任何錄音檔
 - 進度自動儲存；系統開啟「減少動態效果」時會減少動畫
 
@@ -88,28 +85,12 @@ xcodebuild -project CatGame.xcodeproj -scheme CatGame -derivedDataPath build tes
 CatGame/
   App/        程式入口、Metal 視圖、鍵盤與滑鼠
   Model/      房屋平面、物品、擺設、躲藏點、存檔
-  Engine/     主迴圈、移動與尋路、互動、小紫跟隨、特寫、結局
-  Render/     Metal 繪圖器、場景、燈光、窗光、特寫、結局背景
+  Engine/     主迴圈、移動與尋路、互動
+  Render/     Metal 繪圖器、場景、燈光、窗光
   Audio/      合成器、音效、環境音、音樂
-  UI/         標題、遊戲中介面、圖鑑、結局字幕
+  UI/         標題、遊戲中介面、圖鑑
 CatGameTests/ 單元測試與基準圖
 Tools/        素材與基準圖匯出工具、圖示產生工具
-```
-
-### 與網頁版的關係
-
-這個遊戲原本是一個[單一 HTML 檔的網頁遊戲](https://claude.ai/artifact/UuLqj6kzuCRrMvHJaSUSng)，用 Canvas 2D 與 Web Audio 寫成，原始檔保留在 `Tools/WebReference/index.html`。原生版沒有使用任何網頁元件，玩法、畫面與文字以網頁版為準：
-
-- **畫面**：測試會以相同的時間、位置與狀態畫出 83 個場景，和網頁版的截圖逐像素比對。目前 82 個場景有 99.5% 以上的像素每色差在 3 以內（滿分 255），剩下一個是 99.46%。
-- **聲音**：13 種代表性音效和網頁版的離線輸出比對音量變化，單音音效另外比對音高。
-- **資料**：物品、擺設、躲藏點與文字逐項核對。
-
-兩個版本的進度不互通。
-
-修改網頁版以後，可以重新匯出素材與基準圖（需要 Node.js 與 Google Chrome）：
-
-```bash
-node Tools/WebReference/export.mjs
 ```
 
 ## 授權
