@@ -1,0 +1,1801 @@
+[
+ {
+  "name": "study-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "study-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "study-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "study-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "bed-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 440,
+   "y": 150,
+   "d": "r",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "bed-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 440,
+   "y": 150,
+   "d": "r",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "bed-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 440,
+   "y": 150,
+   "d": "r",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "bed-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 440,
+   "y": 150,
+   "d": "r"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "balc-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 700,
+   "y": 102,
+   "d": "u",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "balc-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 700,
+   "y": 102,
+   "d": "u",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "balc-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 700,
+   "y": 102,
+   "d": "u",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "balc-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 700,
+   "y": 102,
+   "d": "u"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "living-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "l",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "living-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "l",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "living-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "l",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "living-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "l"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "bath-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 64,
+   "y": 312,
+   "d": "u",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "bath-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 64,
+   "y": 312,
+   "d": "u",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "bath-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 64,
+   "y": 312,
+   "d": "u",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "bath-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 64,
+   "y": 312,
+   "d": "u"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "hall-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "hall-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "hall-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "hall-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "kit-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "l",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "kit-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "l",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "kit-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "l",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "kit-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "l"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "entry-0-on",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d",
+   "f": 0
+  },
+  "time": 10.0
+ },
+ {
+  "name": "entry-1-on",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d",
+   "f": 1
+  },
+  "time": 11.370000000000001
+ },
+ {
+  "name": "entry-2-on",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d",
+   "f": 2
+  },
+  "time": 12.74
+ },
+ {
+  "name": "entry-2-off",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d"
+  },
+  "time": 21.3
+ },
+ {
+  "name": "study-busy",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "bed-busy",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 440,
+   "y": 150,
+   "d": "r"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "living-busy",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "l"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 3,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "kit-busy",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "l"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 1
+  }
+ },
+ {
+  "name": "bath-busy",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 64,
+   "y": 312,
+   "d": "u"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "hall-busy",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "entry-busy",
+  "tod": 0,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "balc-busy",
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 700,
+   "y": 102,
+   "d": "u"
+  },
+  "time": 33.1,
+  "st": {
+   "cur": 1,
+   "curW": 8,
+   "desk": true,
+   "page": 1,
+   "typed": 330,
+   "mini": true,
+   "fan": 2,
+   "fanA": 3.4,
+   "fanV": 0.4,
+   "osc": 0.8,
+   "up": true,
+   "lo": true,
+   "dry": true,
+   "mat": true,
+   "lamp": true,
+   "robe": true,
+   "tv": 2,
+   "ac": true,
+   "vinyl": true,
+   "flamp": true,
+   "wash": 1,
+   "tub": true,
+   "show": true,
+   "fr": true,
+   "fire": true,
+   "mw": 1000000.0,
+   "shoe": true,
+   "brk": true,
+   "bot": true,
+   "cook": 0,
+   "sink": 1000000.0,
+   "hat": true,
+   "out": 3
+  }
+ },
+ {
+  "name": "mix-dusk-night",
+  "tw": [
+   0,
+   0.45,
+   0.55
+  ],
+  "tod": 2,
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d"
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 5.5
+ },
+ {
+  "name": "mix-day-dusk",
+  "tw": [
+   0.6,
+   0.4,
+   0
+  ],
+  "tod": 1,
+  "me": {
+   "x": 720,
+   "y": 200,
+   "d": "r"
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 7.25
+ },
+ {
+  "name": "pet-follow",
+  "tod": 1,
+  "me": {
+   "x": 690,
+   "y": 215,
+   "d": "r"
+  },
+  "pet": {
+   "x": 668,
+   "y": 215,
+   "d": "r",
+   "mv": true,
+   "w": 13
+  },
+  "save": {
+   "cat": 12
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 12
+ },
+ {
+  "name": "pet-sofa",
+  "tod": 2,
+  "me": {
+   "x": 607,
+   "y": 264,
+   "d": "u"
+  },
+  "st": {
+   "sit": "sofa",
+   "tv": 1,
+   "flamp": true
+  },
+  "pet": {
+   "x": 642,
+   "y": 257,
+   "d": "r",
+   "perch": {
+    "x": 642,
+    "y": 257,
+    "z": 275,
+    "v": "back"
+   }
+  },
+  "save": {
+   "cat": 12
+  },
+  "time": 12
+ },
+ {
+  "name": "tub-bath",
+  "tod": 1,
+  "me": {
+   "x": 52,
+   "y": 277,
+   "d": "d"
+  },
+  "st": {
+   "sit": "tub",
+   "tub": true,
+   "show": true
+  },
+  "time": 14.2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  }
+ },
+ {
+  "name": "bed-sleep",
+  "tod": 2,
+  "me": {
+   "x": 446,
+   "y": 112,
+   "d": "r"
+  },
+  "st": {
+   "sit": "bed",
+   "lamp": true
+  },
+  "time": 14.2
+ },
+ {
+  "name": "bean-sit",
+  "tod": 0,
+  "me": {
+   "x": 358,
+   "y": 156,
+   "d": "d"
+  },
+  "st": {
+   "sit": "bean"
+  },
+  "time": 14.2
+ },
+ {
+  "name": "lift-apple",
+  "tod": 0,
+  "me": {
+   "x": 276,
+   "y": 404,
+   "d": "d"
+  },
+  "st": {
+   "lift": {
+    "k": "apple",
+    "e": 20,
+    "s": 13.9
+   }
+  },
+  "time": 14.2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  }
+ },
+ {
+  "name": "cat-window",
+  "tod": 1,
+  "me": {
+   "x": 196,
+   "y": 90,
+   "d": "u"
+  },
+  "st": {
+   "cur": 1,
+   "curW": 8
+  },
+  "save": {
+   "order": [
+    3,
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "time": 9,
+  "near": true
+ },
+ {
+  "name": "cat-bed",
+  "tod": 0,
+  "me": {
+   "x": 446,
+   "y": 112,
+   "d": "r"
+  },
+  "save": {
+   "order": [
+    8,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11
+   ]
+  },
+  "time": 9,
+  "near": true
+ },
+ {
+  "name": "halo-tv",
+  "tod": 1,
+  "me": {
+   "x": 614,
+   "y": 201,
+   "d": "u"
+  },
+  "time": 9.4,
+  "near": true,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  }
+ },
+ {
+  "name": "halo-monst",
+  "tod": 0,
+  "me": {
+   "x": 604,
+   "y": 322,
+   "d": "l"
+  },
+  "time": 9.4,
+  "near": true,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  }
+ },
+ {
+  "name": "door-hint",
+  "tod": 1,
+  "me": {
+   "x": 560,
+   "y": 290,
+   "d": "r"
+  },
+  "save": {
+   "cat": 12,
+   "seen": []
+  },
+  "allSeen": true,
+  "time": 3.3
+ },
+ {
+  "name": "door-open",
+  "mode": "exit",
+  "exT": 0.95,
+  "tod": 1,
+  "me": {
+   "x": 640,
+   "y": 472,
+   "d": "d"
+  },
+  "save": {
+   "cat": 12
+  },
+  "time": 3.3
+ },
+ {
+  "name": "particles",
+  "tod": 0,
+  "me": {
+   "x": 380,
+   "y": 284,
+   "d": "r"
+  },
+  "time": 9.4,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "parts": [
+   {
+    "k": "heart",
+    "x": 350,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "star",
+    "x": 362,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "note",
+    "x": 374,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "zz",
+    "x": 386,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "puff",
+    "x": 398,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "dust",
+    "x": 410,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "leaf",
+    "x": 422,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   },
+   {
+    "k": "drop",
+    "x": 434,
+    "y": 250,
+    "t": 0.4,
+    "l": 1.2
+   }
+  ]
+ },
+ {
+  "name": "title",
+  "mode": "title",
+  "tod": 1,
+  "time": 4
+ },
+ {
+  "name": "retina-study",
+  "w": 1280,
+  "h": 800,
+  "dpr": 2,
+  "tod": 1,
+  "me": {
+   "x": 200,
+   "y": 96,
+   "d": "d"
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 10
+ },
+ {
+  "name": "retina-living",
+  "w": 1440,
+  "h": 900,
+  "dpr": 2,
+  "tod": 0,
+  "me": {
+   "x": 690.43,
+   "y": 230.2,
+   "d": "l",
+   "f": 1
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 10
+ },
+ {
+  "name": "wide-hall",
+  "w": 1600,
+  "h": 640,
+  "dpr": 1,
+  "tod": 2,
+  "me": {
+   "x": 300,
+   "y": 290,
+   "d": "r"
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 10
+ },
+ {
+  "name": "small-window",
+  "w": 800,
+  "h": 560,
+  "dpr": 1,
+  "tod": 1,
+  "me": {
+   "x": 640,
+   "y": 444,
+   "d": "d"
+  },
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "time": 10
+ },
+ {
+  "name": "close-desk-0",
+  "close": "desk",
+  "sel": "mouse",
+  "tod": 2,
+  "me": {
+   "x": 148,
+   "y": 93,
+   "d": "u"
+  },
+  "st": {
+   "page": 0,
+   "typed": 420
+  },
+  "time": 6
+ },
+ {
+  "name": "close-desk-1",
+  "close": "desk",
+  "sel": "mouse",
+  "tod": 2,
+  "me": {
+   "x": 148,
+   "y": 93,
+   "d": "u"
+  },
+  "st": {
+   "page": 1,
+   "typed": 420
+  },
+  "time": 6
+ },
+ {
+  "name": "close-desk-2",
+  "close": "desk",
+  "sel": "mouse",
+  "tod": 2,
+  "me": {
+   "x": 148,
+   "y": 93,
+   "d": "u"
+  },
+  "st": {
+   "page": 2,
+   "typed": 420
+  },
+  "time": 6
+ },
+ {
+  "name": "close-desk-day",
+  "close": "desk",
+  "sel": "cup",
+  "tod": 0,
+  "me": {
+   "x": 148,
+   "y": 93,
+   "d": "u"
+  },
+  "st": {
+   "page": 2,
+   "bar": false,
+   "mini": true
+  },
+  "time": 6.1
+ },
+ {
+  "name": "close-shelf",
+  "close": "shelf",
+  "sel": "gamepad",
+  "tod": 1,
+  "me": {
+   "x": 298,
+   "y": 84,
+   "d": "u"
+  },
+  "time": 6
+ },
+ {
+  "name": "close-piano",
+  "close": "piano",
+  "tod": 2,
+  "me": {
+   "x": 812,
+   "y": 310,
+   "d": "u"
+  },
+  "time": 6,
+  "pet": {
+   "x": 790,
+   "y": 312,
+   "d": "r"
+  },
+  "save": {
+   "cat": 12
+  }
+ },
+ {
+  "name": "close-scope-0",
+  "close": "scope",
+  "tod": 0,
+  "scope": [
+   108,
+   60
+  ],
+  "me": {
+   "x": 693,
+   "y": 98,
+   "d": "u"
+  },
+  "time": 9.2
+ },
+ {
+  "name": "close-scope-1",
+  "close": "scope",
+  "tod": 1,
+  "scope": [
+   204,
+   112
+  ],
+  "me": {
+   "x": 693,
+   "y": 98,
+   "d": "u"
+  },
+  "time": 9.2
+ },
+ {
+  "name": "close-scope-2",
+  "close": "scope",
+  "tod": 2,
+  "scope": [
+   118,
+   62
+  ],
+  "me": {
+   "x": 693,
+   "y": 98,
+   "d": "u"
+  },
+  "time": 9.2
+ },
+ {
+  "name": "ending-01.8",
+  "ending": 1.8
+ },
+ {
+  "name": "ending-03.0",
+  "ending": 3.0
+ },
+ {
+  "name": "ending-06.5",
+  "ending": 6.5
+ },
+ {
+  "name": "ending-09.0",
+  "ending": 9.0
+ },
+ {
+  "name": "ending-12.5",
+  "ending": 12.5
+ },
+ {
+  "name": "ending-15.2",
+  "ending": 15.2
+ },
+ {
+  "name": "ending-17.0",
+  "ending": 17
+ },
+ {
+  "name": "ending-20.6",
+  "ending": 20.6
+ },
+ {
+  "name": "ending-24.0",
+  "ending": 24
+ },
+ {
+  "name": "ending-27.6",
+  "ending": 27.6
+ },
+ {
+  "name": "ending-31.0",
+  "ending": 31
+ },
+ {
+  "name": "ending-36.0",
+  "ending": 36
+ },
+ {
+  "name": "ending-46.0",
+  "ending": 46
+ },
+ {
+  "name": "ending-wide",
+  "ending": 17,
+  "w": 1600,
+  "h": 700,
+  "dpr": 1
+ }
+]
