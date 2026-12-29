@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>小紫躲貓貓</title>
+        <item>
+            <title>1.1.1</title>
+            <pubDate>Tue, 29 Dec 2026 21:47:40 +0800</pubDate>
+            <link>https://github.com/Goston/Cat-Game</link>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## 調整
+
+- 檢查更新改用新的更新來源，遊戲內容沒有變動。
+]]></description>
+            <enclosure url="https://github.com/Goston/Cat-Game/releases/download/v1.1.1/CatGame-1.1.1-macos-arm64.zip" length="2378811" type="application/octet-stream" sparkle:edSignature="WjOkPqYCzi7TrJBsQfGn0bOCmvfxTXoTeU7A7JGrzLeIT0O5a5Pd8Ru8/NuNWEgYqGC9whE6Fc5AaJCatXRZDQ=="/>
+        </item>
+    </channel>
+</rss>
