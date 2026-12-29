@@ -6,11 +6,12 @@ import Testing
 struct UpdateTests {
     private func info(_ key: String) -> Any? { Bundle.main.object(forInfoDictionaryKey: key) }
 
-    @Test("更新來源使用 HTTPS，並指向最新版本附的更新清單")
+    @Test("更新來源使用 HTTPS，並指向儲存庫裡的更新清單")
     func feed() throws {
         let url = try #require((info("SUFeedURL") as? String).flatMap(URL.init(string:)))
         #expect(url.scheme == "https")
-        #expect(url.path() == "/Goston/Cat-Game/releases/latest/download/appcast.xml")
+        #expect(url.host() == "raw.githubusercontent.com")
+        #expect(url.path() == "/Goston/Cat-Game/main/appcast.xml")
     }
 
     @Test("內含有效的公鑰，並在解壓縮前先驗證簽章")

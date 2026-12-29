@@ -1,7 +1,6 @@
 // 建置 Release 版並打包成可以自動更新的檔案。
 // 用法：node Tools/Release/package.mjs <更新說明.md>
-// 結果放在 dist/<版本>/：App、zip 與 appcast.xml。zip 和 appcast.xml 要一起附到同一個 GitHub Release，
-// App 會從最新的 Release 讀 appcast.xml，少了它就查不到更新。
+// 結果放在 dist/<版本>/：App、zip 與 appcast.xml。接著用 publish.mjs 釋出。
 // 簽章私鑰存在登入鑰匙圈（帳號 tw.home.catgame），遺失就無法再推送更新。
 import { execFileSync } from 'node:child_process';
 import { createPublicKey, verify } from 'node:crypto';

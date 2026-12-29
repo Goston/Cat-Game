@@ -4,7 +4,7 @@
 <dict>
 	<!-- 檢查更新（Sparkle）。其餘欄位由 Xcode 依專案設定產生 -->
 	<key>SUFeedURL</key>
-	<string>https://github.com/Goston/Cat-Game/releases/latest/download/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/Goston/Cat-Game/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>eaELc+NF8lmhxmxdMwhZP0ffyq803OzTYggO2NpNVwM=</string>
 	<!-- 每天自動檢查一次，不另外詢問；發現新版仍會先通知 -->
