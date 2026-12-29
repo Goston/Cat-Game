@@ -1,7 +1,7 @@
 import simd
 
 /// 混色方式，名稱與意義都對應 Canvas 2D。
-nonisolated enum Blend: CaseIterable { case sourceOver, multiply, screen, lighter, destinationOut, colorDodge }
+nonisolated enum Blend: CaseIterable { case sourceOver, multiply, screen, lighter, sourceIn, destinationOut, colorDodge }
 
 nonisolated struct Vertex {
     var position, uv: SIMD2<Float>

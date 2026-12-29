@@ -1132,13 +1132,22 @@ function lamps(k){const Q=lampQ(),on=lk[k],r=ROOM[k],cx=(r.x+r.w/2)*T,cy=(r.y+r.
 const LINK=[...DOORS.map(d=>({a:d.up,b:d.dn,x:d.x*16+16,ya:d.b*16-66,yb:d.b*16+4,door:d.x===16})),...GAPS.map((g,i)=>({a:['hall','bath','kit'][i],b:['living','hall','entry'][i],xa:g.x*16-2,xb:g.x*16+18,y:(g.y+g.h/2)*16}))];
 function lighting(){bloom.length=0;const Q=lampQ();Lz.globalCompositeOperation='source-over';Lz.imageSmoothingEnabled=false;Lz.fillStyle=mix(mix('#6a5f86','#b0848c',tw[1]),'#dcd3d6',tw[0]);Lz.fillRect(0,0,LC.width,LC.height);
   for(const k in ROOM){const r=ROOM[k],x=r.x*T,y=(r.y-4)*T-8,w=r.w*T,h=(r.h+4)*T+8;if(x-ox>LC.width||x+w<ox||y-oy>LC.height||y+h<oy)continue;const top=k==='hall'||k==='bath'||k==='kit'||k==='entry'||k==='living'?(r.y-3)*T:y;
-    Lz.save();Lz.beginPath();Lz.rect(x-ox,top-oy,w,y+h-top);if(k==='hall'){Lz.rect(34*T-ox,13*T-oy,T,6*T);Lz.rect(11*T-ox,14*T-oy,T,5*T)}if(k==='kit')Lz.rect(34*T-ox,23*T-oy,T,5*T);Lz.clip();Lz.globalCompositeOperation='source-over';Lz.fillStyle=ambOf(k);Lz.fillRect(x-20-ox,top-oy,w+40,y+h-top);if(k==='balc')bright(560,16,288,48);
+    Lz.save();Lz.beginPath();Lz.rect(x-ox,top-oy,w,y+h-top);if(k==='hall'){Lz.rect(34*T-ox,13*T-oy,T,6*T);Lz.rect(11*T-ox,14*T-oy,T,5*T)}if(k==='kit')Lz.rect(34*T-ox,23*T-oy,T,5*T);Lz.clip();Lz.globalCompositeOperation='source-over';Lz.fillStyle=ambOf(k);Lz.fillRect(x-20-ox,top-oy,w+40,y+h-top);if(k==='balc')bright(...SKYBOX);
     Lz.globalCompositeOperation='lighter';lamps(k);
     if(Q>.2)for(const l of LINK){if(l.door&&!st.door)continue;const o=l.a===k?l.b:l.b===k?l.a:null;if(!o||o==='balc'||lk[o]<.02)continue;if(l.x)glow(l.x,l.a===k?l.ya:l.yb,42,'#8a6c4c',lk[o]*(1-lk[k]*.85)*.85*Q,.7);else glow(l.a===k?l.xa:l.xb,l.y,56,'#7d664c',lk[o]*(1-lk[k]*.85)*.8*Q,.75)}
     Lz.restore()}
   for(const d of DOORS){const x=d.x*16,y=d.b*16-64;Lz.globalCompositeOperation='source-over';Lz.fillStyle=mix(ambOf(d.up),ambOf(d.dn),.3);Lz.fillRect(x-ox,y-oy,32,16);if(d.up!=='balc'){const c=ambOf(d.up);Lz.fillStyle=mix(c,'#ffffff',lk[d.up]*.3);if(d.x!==16||st.door)Lz.fillRect(x+4-ox,y+28-oy,24,36)}}
   Lz.globalCompositeOperation='source-over'}
+// 陽台的天空自己會亮，燈光圖在那一塊留白；擋在天空前面的東西再依輪廓乘上環境光，才不會上半截亮、下半截暗
+const SKYBOX=[560,16,288,48];
+function balcShade(list){const c=ambOf('balc'),[bx,by,bw,bh]=SKYBOX;if(c==='#ffffff'||oy>70||ox>852||ox+vw<556)return;
+  const main=X,x=Math.round((bx-view.x)*Z),y=Math.round((by-view.y)*Z),dx=Math.max(0,x),dy=Math.max(0,y),dw=Math.min(W,x+bw*Z)-dx,dh=Math.min(H,y+bh*Z)-dy;if(dw<1||dh<1)return;
+  X=BX;X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='source-over';X.globalAlpha=1;X.imageSmoothingEnabled=false;X.clearRect(dx,dy,dw,dh);X.save();X.beginPath();X.rect(dx,dy,dw,dh);X.clip();X.setTransform(Z,0,0,Z,-view.x*Z,-view.y*Z);
+  for(const o of list){if(o.f){if(o.f===drawMe||o.f===drawPet||o.f===drawCat||o.f===drawHop)o.f();continue}const c0=o.c0;if(!c0||o.x+c0.width<=bx||o.x>=bx+bw||o.b-c0.height+1>=by+bh||o.b<by)continue;if(haloOn(o))halo(c0,o.x,o.b-c0.height+1);place(o,c0)}
+  X.globalAlpha=1;X.globalCompositeOperation='source-in';X.fillStyle=c;X.fillRect(bx,by,bw,bh);X.restore();
+  X=main;X.save();X.setTransform(1,0,0,1,0,0);X.globalCompositeOperation='multiply';X.drawImage(BC,dx,dy,dw,dh,dx,dy,dw,dh);X.restore()}
 // ───────────── 繪製 ─────────────
+const haloOn=o=>target&&target.o===o&&mode==='play'&&!closeK;
 const BGS=[0,1,2].map(buildBG);
 let vig=null;
 const safe={l:0,r:0,t:0,b:0};
@@ -1188,9 +1197,9 @@ function render(){if(en)return renderEnd();
   list.push({z:410.5,f:()=>mirrorMe(602,370,14,34,608,419)});list.push({z:240.2,f:()=>mirrorMe(134,217,24,20,146,283)});
   list.sort((a,b)=>a.z-b.z);
   const items=[];for(const o of list){if(o.f){o.f();if(o.it)items.push(o.it());continue}if(o.bot){shadow(Math.round(bot.x),Math.round(bot.y+1),8);X.drawImage(SP.bot,Math.round(bot.x-10),Math.round(bot.y-13));continue}const c=o.c0=o.s();
-    if(target&&target.o===o&&mode==='play'&&!closeK)halo(c,o.x,o.b-c.height+1);
+    if(haloOn(o))halo(c,o.x,o.b-c.height+1);
     if(o.sky)blendT(()=>X.drawImage(o.s(),o.x,o.b-c.height+1));else place(o,c);if(o.z>0&&!FLAT.has(o.id)&&(Array.isArray(o.sol)||o.sh))items.push({c,x:o.x,y:o.b-c.height+1,b:o.b,k:o.rm||'hall',draw:q=>place(o,q)})}
-  lighting();X.globalCompositeOperation='multiply';X.drawImage(LC,ox,oy);
+  lighting();X.globalCompositeOperation='multiply';X.drawImage(LC,ox,oy);X.globalCompositeOperation='source-over';balcShade(list);
   X.globalCompositeOperation='source-over';sunPass(items);motes();X.globalCompositeOperation='lighter';for(const[x,y,r,c,i]of bloom){X.globalAlpha=Math.min(.34,i*.3);X.drawImage(glowC(c),x-r,y-r,r*2,r*2)}X.globalAlpha=1;X.globalCompositeOperation='source-over';
   for(const p of parts){X.globalAlpha=p.k==='puff'||p.k==='dust'?.55*(1-p.t/p.l):Math.min(1,(p.l-p.t)*3);X.drawImage(PS[p.k],Math.round(p.x-4),Math.round(p.y))}X.globalAlpha=1;
   if(path&&path.length&&after===null&&goal){X.fillStyle='rgba(255,240,190,.8)';const q=2+Math.floor(time*6)%2;for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){X.fillRect(goal[0]+a*(q+2)-(a>0?2:0),goal[1]+b*(q+1)-(b>0?1:0),2,1);X.fillRect(goal[0]+a*(q+2)-(a>0?1:0),goal[1]+b*(q+1)-(b>0?1:0),1,1)}}

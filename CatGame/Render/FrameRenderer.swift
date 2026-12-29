@@ -19,6 +19,8 @@ final class FrameRenderer {
             for (c, t) in [(scene.light, scene.lightTarget), (scene.beams[0], scene.beamTargets[0]), (scene.beams[1], scene.beamTargets[1])] {
                 if let texture = t.texture { passes.append((c, texture)) }
             }
+            // 看不到陽台或白天時不用畫
+            if !scene.skyline.vertices.isEmpty, let texture = scene.skylineTarget.texture { passes.append((scene.skyline, texture)) }
         }
         passes.append((scene.main, target))
         renderer.render(passes, present: drawable, wait: wait)

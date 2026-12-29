@@ -1740,6 +1740,81 @@
   "time": 9.2
  },
  {
+  "name": "balc-edge-1",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 636,
+   "y": 96,
+   "d": "u"
+  },
+  "pet": {
+   "x": 716,
+   "y": 77,
+   "d": "r"
+  },
+  "save": {
+   "cat": 12
+  },
+  "near": true,
+  "time": 9.4
+ },
+ {
+  "name": "balc-edge-2",
+  "tod": 2,
+  "lit": {
+   "study": 0,
+   "bed": 0,
+   "balc": 0,
+   "living": 0,
+   "bath": 0,
+   "hall": 0,
+   "kit": 0,
+   "entry": 0
+  },
+  "me": {
+   "x": 720.4,
+   "y": 74.3,
+   "d": "u"
+  },
+  "time": 12.7
+ },
+ {
+  "name": "balc-mix",
+  "tw": [
+   0,
+   0.45,
+   0.55
+  ],
+  "tod": 2,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 792,
+   "y": 95,
+   "d": "u"
+  },
+  "near": true,
+  "time": 5.5
+ },
+ {
   "name": "ending-01.8",
   "ending": 1.8
  },

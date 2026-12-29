@@ -10,6 +10,9 @@ extension SceneRenderer {
         .entry: [(0xbfb4be, 0xf0e2cf), (0x735678, 0xd8a981), (0x363a74, 0xc9a37b)], .balc: [(0xffffff, 0xffffff), (0xe39c86, 0xe8a890), (0x6d74c4, 0x8f8fd0)],
     ]
 
+    /// 陽台的天空：自己會亮，不受環境光影響
+    static let skyArea = Rect(560, 16, 288, 48)
+
     private func level(_ r: RoomID) -> Double { game.lightLevel[r, default: 0] }
 
     private func ambientColor(_ r: RoomID) -> RGB {
@@ -57,7 +60,7 @@ extension SceneRenderer {
             l.clipped(to: clip) {
                 l.blend = .sourceOver
                 l.rect(a.x - 20, top, a.w + 40, a.maxY - top, ambientColor(r))
-                if r == .balc { bright(560, 16, 288, 48) }
+                if r == .balc { let s = Self.skyArea; bright(s.x, s.y, s.w, s.h) }
                 l.blend = .lighter
                 drawLamps(r, a, q)
                 if q > 0.2 { drawLeaks(r, q) }
@@ -69,6 +72,21 @@ extension SceneRenderer {
             l.rect(x, y, 32, 16, RGB.mix(up, ambientColor(d.down), 0.3))
             if d.up != .balc, d.up != .study || g.house.studyDoorOpen { l.rect(x + 4, y + 28, 24, 36, RGB.mix(up, 0xffffff, level(d.up) * 0.3)) }
         }
+    }
+
+    /// 光照圖在陽台的天空留白，所以擋在天空前面的東西要依輪廓另外乘上環境光，才不會上半截亮、下半截暗。
+    func shadeSkyline() {
+        let c = ambientColor(.balc), s = Self.skyArea, v = game.viewport, z = v.zoom
+        guard c != 0xffffff, s.x < v.x + v.worldWidth, s.maxX > v.x, s.y < v.y + v.worldHeight, s.maxY > v.y else { return }
+        skyline.setTransform(scale: z, x: -s.x * z, y: -s.y * z)
+        for draw in overSky { draw(skyline) }
+        skyline.blend = .sourceIn
+        skyline.rect(s.x, s.y, s.w, s.h, c)
+        main.setTransform()
+        main.blend = .multiply
+        main.draw(skylineTarget, jsRound((s.x - v.x) * z), jsRound((s.y - v.y) * z))
+        main.blend = .sourceOver
+        main.setTransform(scale: z, x: -v.x * z, y: -v.y * z)
     }
 
     private func drawLeaks(_ r: RoomID, _ q: Double) {

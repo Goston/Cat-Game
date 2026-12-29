@@ -80,13 +80,14 @@ final class Renderer {
         case .multiply: (.destinationColor, .oneMinusSourceAlpha)
         case .screen: (.one, .oneMinusSourceColor)
         case .lighter: (.one, .one)
+        case .sourceIn: (.destinationAlpha, .zero)
         case .destinationOut: (.zero, .oneMinusSourceAlpha)
         case .colorDodge: nil // 由著色器讀取底色自行計算
         }
         if let (s, t) = factors {
             a.isBlendingEnabled = true
             (a.sourceRGBBlendFactor, a.destinationRGBBlendFactor) = (s, t)
-            (a.sourceAlphaBlendFactor, a.destinationAlphaBlendFactor) = blend == .destinationOut ? (.zero, .oneMinusSourceAlpha) : (.one, .oneMinusSourceAlpha)
+            (a.sourceAlphaBlendFactor, a.destinationAlphaBlendFactor) = blend == .sourceIn || blend == .destinationOut ? (s, t) : (.one, .oneMinusSourceAlpha)
         }
         return try device.makeRenderPipelineState(descriptor: d)
     }

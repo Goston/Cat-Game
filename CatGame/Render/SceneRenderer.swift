@@ -3,9 +3,9 @@ import Foundation
 /// 畫出房屋內的一格畫面。繪製順序與網頁版相同。
 final class SceneRenderer {
     let game: Game
-    /// 主畫布、低解析度光照圖、窗光（提亮與染色各一張）
-    let main = Canvas(), light = Canvas(), beams = [Canvas(), Canvas()]
-    let lightTarget = RenderTarget(), beamTargets = [RenderTarget(), RenderTarget()]
+    /// 主畫布、低解析度光照圖、窗光（提亮與染色各一張）、擋在陽台天空前面的東西
+    let main = Canvas(), light = Canvas(), beams = [Canvas(), Canvas()], skyline = Canvas()
+    let lightTarget = RenderTarget(), beamTargets = [RenderTarget(), RenderTarget()], skylineTarget = RenderTarget()
     let closeUp: CloseUpRenderer
     let endingRenderer = EndingRenderer()
 
@@ -32,15 +32,18 @@ final class SceneRenderer {
     private struct Item { let z: Double; let draw: () -> Void }
     private struct Grounded { let sprite: Sprite; let x, base: Double; let room: RoomID; var exposure: [Double]? }
     private var grounded: [Grounded] = [], standing: [Standing] = []
+    /// 可能擋在陽台天空前面的東西，要另外乘上環境光
+    private(set) var overSky: [(Canvas) -> Void] = []
 
     func resize(_ renderer: Renderer, _ v: Viewport) {
         lightTarget.resize(renderer.device, Int(v.worldWidth.rounded(.up)) + 2, Int(v.worldHeight.rounded(.up)) + 2)
         for t in beamTargets { t.resize(renderer.device, Int(v.pixelWidth), Int(v.pixelHeight)) }
+        skylineTarget.resize(renderer.device, Int(Self.skyArea.w * v.zoom), Int(Self.skyArea.h * v.zoom))
     }
 
     /// 收集這一格的所有繪圖指令
     func record() {
-        for c in [main, light] + beams { c.reset() }
+        for c in [main, light, skyline] + beams { c.reset() }
         bloom.removeAll(keepingCapacity: true)
         if let e = game.ending { return endingRenderer.draw(main, game, e) }
         origin = game.moveCamera()
@@ -63,6 +66,7 @@ final class SceneRenderer {
         var items: [Item] = []
         grounded.removeAll(keepingCapacity: true)
         standing.removeAll(keepingCapacity: true)
+        overSky.removeAll(keepingCapacity: true)
         collectFurniture(&items)
         collectCharacters(&items)
         collectDetails(&items)
@@ -72,6 +76,7 @@ final class SceneRenderer {
         x.blend = .multiply
         x.draw(lightTarget, origin.x, origin.y)
         x.blend = .sourceOver
+        shadeSkyline()
         drawSunlight(standing)
         drawMotes()
         x.blend = .lighter
@@ -119,19 +124,27 @@ final class SceneRenderer {
             rooms[id] = room
             let solid = o.z > 0 && o.grounded
             if solid { grounded.append(Grounded(sprite: s, x: o.x, base: o.base, room: room)) }
+            let y = o.base - s.h + 1, sky = Self.skyArea
+            if o.x + s.w > sky.x, o.x < sky.maxX, y < sky.maxY, o.base >= sky.y {
+                overSky.append { [unowned self] c in drawHalo(c, o, s); place(c, o, s) }
+            }
             items.append(Item(z: o.z) { [unowned self] in
-                let y = o.base - s.h + 1
-                if let t = g.target, t.placement === o, g.mode == .play, g.closeUp == nil {
-                    x.alpha = 0.65 + 0.3 * sin(g.time * 5)
-                    x.draw(s.halo, o.x - 1, y - 1)
-                    x.alpha = 1
-                }
+                drawHalo(x, o, s)
                 if o.followsSky { blendSky(x) { _ in if let s = o.sprite(g) { x.draw(s, o.x, y) } } } else { place(x, o, s) }
                 if solid, o.thing.map({ !Self.flat.contains($0) }) ?? true {
                     standing.append(Standing(sprite: s, x: o.x, y: y, base: o.base, room: room) { [unowned self] c, q in place(c, o, q) })
                 }
             })
         }
+    }
+
+    /// 目前可以互動的擺設外圍有一圈閃爍的描邊
+    private func drawHalo(_ c: Canvas, _ o: Placement, _ s: Sprite) {
+        let g = game
+        guard let t = g.target, t.placement === o, g.mode == .play, g.closeUp == nil else { return }
+        c.alpha = 0.65 + 0.3 * sin(g.time * 5)
+        c.draw(s.halo, o.x - 1, o.base - s.h)
+        c.alpha = 1
     }
 
     /// 畫一件擺設，包含被碰到時的搖晃
@@ -167,17 +180,21 @@ final class SceneRenderer {
         items.append(Item(z: g.house.seat == .tub ? 287.2 : g.me.y) { [unowned self] in
             drawPlayer(s, px, py)
             let sitting = g.house.seat != nil, h = sitting ? (g.house.seat == .tub ? 17.0 : 26) : 31, y = py - (sitting ? 27 : 29)
+            overSky.append { $0.draw(s, from: Rect(0, 0, 22, h), px - 11, y, 22, h) }
             standing.append(Standing(sprite: s, x: px - 11, y: y, base: g.me.y, room: g.room, exposure: g.me.exposure) { $0.draw($1, from: Rect(0, 0, 22, h), px - 11, y, 22, h) })
         })
         if let spot = g.hidingSpot {
-            items.append(Item(z: spot.z) {
+            let draw = { (x: Canvas) in
                 guard let p = spot.position, g.catIsVisible else { return }
                 let c = g.catIdle
                 if let h = spot.visibleHeight { x.draw(c, from: Rect(0, 0, 22, h), p.x - 1, p.y, 22, h) } else { x.draw(c, p.x - 1, p.y) }
-            })
+            }
+            overSky.append(draw)
+            items.append(Item(z: spot.z) { draw(x) })
         }
         if g.pet.following {
             let c = g.petSprite, cx = snap(g.pet.x), cy = snap(g.pet.y), left = cx - Double(c.width >> 1), top = cy - c.h + 1 - g.pet.lift
+            overSky.append { $0.draw(c, left, top) }
             items.append(Item(z: g.pet.z) { [unowned self] in
                 if g.pet.perch == nil { contactShadow(cx, cy, 6) }
                 x.draw(c, left, top)
@@ -188,10 +205,12 @@ final class SceneRenderer {
             }
         }
         if let h = g.hop {
-            items.append(Item(z: 955) { [unowned self] in
+            let draw = { [store] (x: Canvas) in
                 let u = h.t / 0.95, turn = cos(u * .pi * 4), w = max(4, jsRound(22 * abs(turn))), c = store["cat3"]
                 x.draw(turn < 0 ? c.mirrored : c, jsRound(h.x - w / 2), jsRound(h.y - 21 - sin(u * .pi) * 30 - u * 8), w, 21)
-            })
+            }
+            overSky.append(draw)
+            items.append(Item(z: 955) { draw(x) })
         }
     }
 
