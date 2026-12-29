@@ -1350,6 +1350,45 @@
   "near": true
  },
  {
+  "name": "cat-washer",
+  "tod": 1,
+  "lit": {
+   "study": 1,
+   "bed": 1,
+   "balc": 0,
+   "living": 1,
+   "bath": 1,
+   "hall": 1,
+   "kit": 1,
+   "entry": 1
+  },
+  "me": {
+   "x": 608,
+   "y": 100,
+   "d": "l"
+  },
+  "st": {
+   "wash": 1
+  },
+  "save": {
+   "order": [
+    9,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+   ]
+  },
+  "time": 9
+ },
+ {
   "name": "halo-tv",
   "tod": 1,
   "me": {

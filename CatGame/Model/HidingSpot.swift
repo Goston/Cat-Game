@@ -34,7 +34,7 @@ struct HidingSpot {
                    clue: "書桌底下的主機旁邊。要先把桌子升高。", found: "喵，主機旁邊最暖了。") { $0.deskRaised },
         HidingSpot(thing: .bed, position: nil, z: 0, stands: [Stand(446, 112, .right)], name: "鼓鼓的棉被", action: "掀開看看",
                    clue: "主臥的床上，有一團棉被鼓得不太自然。", found: "喵！說好只睡五分鐘的。"),
-        HidingSpot(thing: .washer, position: Point(568, 57), z: 85, stands: [Stand(578, 92, .up)], visibleHeight: 12,
+        HidingSpot(thing: .washer, position: Point(570, 66), z: 86.5, stands: [Stand(578, 92, .up)], visibleHeight: 13,
                    clue: "陽台上會轉圈圈的圓窗裡。先打開蓋子，千萬不要按啟動。", found: "喵，還好你有打開來看。") { $0.washer == .open },
         HidingSpot(thing: .cabinet, position: Point(240, -3), z: 76, stands: [Stand(251, 84, .up)],
                    clue: "我在書房最高的地方，抬頭看。", found: "喵，從上面看你好小一隻。"),

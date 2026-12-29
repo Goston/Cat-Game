@@ -194,6 +194,25 @@ struct GameTests {
         #expect(g.house.shoeCabinetOpen && g.save.seen.contains(.shoe))
     }
 
+    @Test("每個躲藏點打開後都看得到小紫", arguments: 0..<12)
+    func catIsVisibleInEverySpot(_ index: Int) throws {
+        let g = newGame(), spot = HidingSpot.all[index], p = spot.position ?? Point(478, 92)
+        g.viewport = Viewport(width: 640, height: 480, density: 1)
+        g.house.shoeCabinetOpen = true; g.house.fridgeOpen = true; g.house.drawersOpen = true; g.house.showerCurtainOpen = true
+        g.house.deskRaised = true; g.house.dryBoxOpen = true; g.house.washer = .open
+        (g.house.curtainStage, g.house.curtainWidth) = (1, 8)
+        // 站遠一點，不要擋到小紫
+        (g.me.x, g.me.y) = (p.x + 60, p.y + 60)
+        g.target = nil
+        let renderer = try FrameRenderer(game: g)
+        g.save.order = [index] + (0..<HidingSpot.all.count).filter { $0 != index }
+        let with = try #require(renderer.snapshot())
+        g.save.cat = SaveData.spotCount
+        let without = try #require(renderer.snapshot())
+        let changed = stride(from: 0, to: with.data.count, by: 4).filter { with.data[$0..<$0 + 3] != without.data[$0..<$0 + 3] }.count
+        #expect(Double(changed) / pow(g.viewport.zoom, 2) > 40, "\(spot.thing) 只看得到 \(changed) 個像素")
+    }
+
     @Test("走向小紫途中按 E，只算找到一次")
     func foundOnce() {
         let g = newGame()
