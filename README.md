@@ -16,6 +16,7 @@
 - 白天、黃昏、夜晚三個時段，窗光與影子的角度、長度跟著改變
 - 音樂與音效全部即時合成，沒有任何錄音檔
 - 進度自動儲存；系統開啟「減少動態效果」時會減少動畫
+- 有新版時會通知你，確認後自動下載、安裝並重新開啟
 
 ## 系統需求
 
@@ -37,6 +38,14 @@
 >
 > 不放心的話，可以自己從原始碼建置，做法在下面。
 
+## 更新
+
+從 1.1.0 起，遊戲每天會自動檢查一次更新。有新版時會先通知，由你決定要不要安裝，遊戲進度會保留。也可以隨時從選單「小紫躲貓貓」>「檢查更新…」手動檢查。
+
+- 請先把 App 移到「應用程式」再打開，否則 macOS 可能會讓它在唯讀的位置執行，無法更新。
+- 檢查更新時會連線到 GitHub，不會傳送遊戲進度。
+- 1.0.x 沒有這個功能，需要手動下載一次新版。
+
 ## 操作
 
 | 按鍵 | 動作 |
@@ -54,7 +63,7 @@
 
 ## 從原始碼建置
 
-需要 Xcode 27。不需要另外安裝套件，也不需要 Metal Toolchain。
+需要 Xcode 27，不需要 Metal Toolchain。第一次建置時，Xcode 會自動下載相依套件 Sparkle。
 
 ```bash
 git clone https://github.com/Goston/Cat-Game.git
@@ -80,6 +89,7 @@ xcodebuild -project CatGame.xcodeproj -scheme CatGame -derivedDataPath build tes
 | 介面 | SwiftUI |
 | 聲音 | `AVAudioEngine` 加上自製合成器：四種波形、噪音、二階濾波器 |
 | 存檔 | `UserDefaults` |
+| 更新 | [Sparkle](https://sparkle-project.org) 2.11.1，以 EdDSA 簽章驗證更新檔 |
 
 ```
 CatGame/
@@ -90,10 +100,12 @@ CatGame/
   Audio/      合成器、音效、環境音、音樂
   UI/         標題、遊戲中介面、圖鑑
 CatGameTests/ 單元測試與基準圖
-Tools/        素材與基準圖匯出工具、圖示產生工具
+Config/       檢查更新的設定
+Tools/        素材與基準圖匯出工具、圖示產生工具、釋出打包工具
 ```
 
 ## 授權
 
 - 程式碼與美術素材採用 [MIT 授權](LICENSE)。
 - 點陣字型不在 MIT 授權範圍內。它是 [Cubic 11（俐方體 11 號）](https://github.com/ACh-K/Cubic-11)的子集，採用 SIL Open Font License 1.1，全文在 [OFL.txt](CatGame/Resources/Font/OFL.txt)。
+- 檢查更新使用 [Sparkle](https://github.com/sparkle-project/Sparkle)，採用 MIT 等授權，全文在 [Sparkle-LICENSE.txt](CatGame/Resources/Licenses/Sparkle-LICENSE.txt)。

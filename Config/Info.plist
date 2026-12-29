@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 檢查更新（Sparkle）。其餘欄位由 Xcode 依專案設定產生 -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/Goston/Cat-Game/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>eaELc+NF8lmhxmxdMwhZP0ffyq803OzTYggO2NpNVwM=</string>
+	<!-- 每天自動檢查一次，不另外詢問；發現新版仍會先通知 -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<!-- 先驗證簽章，再解壓縮 -->
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+</dict>
+</plist>

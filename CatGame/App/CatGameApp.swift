@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct CatGameApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+    @StateObject private var updater = Updater()
 
     var body: some Scene {
         Window("小紫躲貓貓", id: "game") {
@@ -11,7 +12,10 @@ struct CatGameApp: App {
         }
         .defaultSize(width: 1280, height: 800)
         .windowResizability(.contentMinSize)
-        .commands { CommandGroup(replacing: .help) {} }
+        .commands {
+            CommandGroup(after: .appInfo) { Button("檢查更新…") { updater.check() }.disabled(!updater.canCheck) }
+            CommandGroup(replacing: .help) {}
+        }
     }
 }
 
